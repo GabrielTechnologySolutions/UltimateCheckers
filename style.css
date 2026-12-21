@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: black;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+    color: white;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 100px);
+    grid-template-rows: repeat(8, 100px);
+    gap: 1px;
+    border: 2px solid white;
+}
+
+.square {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    background-color: #D18B47;
+}
+
+.square.black {
+    background-color: #5A2D1E;
+}
+
+.piece {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+/* Normal piece colors */
+.piece.white {
+    background-color: white;
+}
+
+.piece.black {
+    background-color: #333;
+}
+
+/* Selected piece */
+.piece.selected {
+    border: 3px solid yellow;
+}
+
+/* Mode indicators for pieces */
+.piece.unlimited {
+    box-shadow: 0 0 10px 5px rgba(0, 255, 0, 0.7); /* Green glow for unlimited movement */
+}
+
+.piece.limited {
+    border: 3px dashed red; /* Red dashed border for limited movement */
+}
+
+/* Button styles */
+.controls {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px;
+    background-color: #4CAF50; /* Light green */
+    border: 1px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: white;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+button:active {
+    background-color: #388e3c;
+}
